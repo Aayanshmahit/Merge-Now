@@ -17,5 +17,3 @@ def create_db_and_tables():
 def get_db_session():
     with Session(database_engine) as session:
         yield session
-
-create_db_and_tables()

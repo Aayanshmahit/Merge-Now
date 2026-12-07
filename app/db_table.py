@@ -6,6 +6,7 @@ def get_now():
 
 class Experience(SQLModel , table = True):
     id : int | None = Field(primary_key = True , default = None)
+    category : str
     title : str
     body : str
     created_at : datetime = Field(default_foctory = get_now)

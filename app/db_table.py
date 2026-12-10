@@ -4,9 +4,8 @@ from datetime import UTC , datetime
 def get_now():
     return datetime.now(UTC)
 
-class Experience(SQLModel , table = True):
+class DB_Experience(SQLModel , table = True):
     id : int | None = Field(primary_key = True , default = None)
-    category : str
     title : str
     body : str
-    created_at : datetime = Field(default_foctory = get_now)
+    created_at : datetime = Field(default_factory = get_now)

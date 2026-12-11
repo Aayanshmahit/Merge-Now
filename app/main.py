@@ -44,3 +44,13 @@ def get_one_experience(id : int , session : Session = Depends(get_db_session)):
         raise HTTPException(status_code = 404 , detail = "No Such Post found")
     one_post = session.get(DB_Experience ,id)
     return one_post
+
+@app.delete("/experience/id")
+def delete_experience(id : int , session : Session = Depends(get_db_session)):
+
+    if id is None:
+        raise HTTPException(status_code = 404 , detail = "No Such Post found that")
+    deletion = session.get(DB_Experience , id)
+    session.delete(deletion)
+    session.commit
+    return "Experience deleted successfully"
